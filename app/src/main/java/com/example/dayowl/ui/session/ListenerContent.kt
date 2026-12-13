@@ -95,8 +95,8 @@ internal fun ListenerContent(
             size = 230.dp
         )
         SessionInfoCard(
-            title = "Listening together",
-            subtitle = state.hostName ?: "Waiting for the host to accept…",
+            title = state.hostName ?: "Connecting…",
+            subtitle = null,
             metrics = if (state.connection == ConnectionState.CONNECTED) metricsOf(state) else emptyList()
         )
         Spacer(Modifier.height(12.dp))
@@ -147,27 +147,19 @@ private fun WaveformCard(active: Boolean) {
         Column(Modifier.padding(Spacing.md), horizontalAlignment = Alignment.CenterHorizontally) {
             // Decorative: animates on its own, only settling flat when no audio is arriving.
             AudioWaveform(Modifier.fillMaxWidth().height(40.dp), active = active)
-            Spacer(Modifier.height(Spacing.sm))
-            Text(
-                if (active) "Audio is playing from the host device." else "Waiting for audio from the host…",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
-            )
         }
     }
 }
 
 @Composable
 private fun EndedState(reason: EndReason?, onBack: () -> Unit) {
-    val (title, message) = when (reason) {
-        EndReason.HOST_LOST -> "Host disconnected" to "The host stopped sharing or the network dropped."
-        EndReason.JOIN_FAILED -> "Couldn't connect" to "The host didn't answer. Make sure you're on the same network."
-        EndReason.USER_LEFT, null -> "Session ended" to "You left the session."
+    val title = when (reason) {
+        EndReason.HOST_LOST -> "Host disconnected"
+        EndReason.JOIN_FAILED -> "Couldn't connect"
+        EndReason.USER_LEFT, null -> "Session ended"
     }
     EmptyStateView(
         title = title,
-        message = message,
         robotEvent = if (reason == EndReason.USER_LEFT || reason == null) RobotEvent.SESSION_ENDED else RobotEvent.DISCONNECTED,
         actionLabel = "Find sessions",
         onAction = onBack

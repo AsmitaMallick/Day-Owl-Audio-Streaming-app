@@ -84,7 +84,7 @@ internal fun HostSetupContent(
                 .padding(horizontal = Spacing.md),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            ScreenTitle("Start listening together", subtitle = "Let's get your little listening circle ready.")
+            ScreenTitle("Host")
             RobotCompanion(
                 rememberRobotController(RobotEvent.HOST_SETUP),
                 Modifier.fillMaxWidth().height(210.dp),
@@ -99,13 +99,6 @@ internal fun HostSetupContent(
             DeviceNameCard(username, onEditName)
             Spacer(Modifier.height(12.dp))
             ReadinessCard(network)
-            Spacer(Modifier.height(Spacing.md))
-            Text(
-                "Your phone's audio will be shared with nearby devices. Apps that block capture arrive silent.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
-            )
             if (error != null) {
                 Spacer(Modifier.height(Spacing.md))
                 HostErrorCard(error, onOpenAppSettings)
@@ -117,8 +110,6 @@ internal fun HostSetupContent(
                 containerColor = MaterialTheme.colorScheme.tertiary,
                 contentColor = MaterialTheme.colorScheme.onTertiary
             )
-            Spacer(Modifier.height(12.dp))
-            FootNote(Icons.Default.Info, "Android will ask to capture your screen. That's how it allows audio capture.")
             Spacer(Modifier.height(Spacing.lg))
         }
     }
@@ -132,13 +123,6 @@ private fun DeviceNameCard(username: String, onEdit: () -> Unit) {
                 Text("Device name", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(2.dp))
                 Text(username.ifBlank { "Not set" }, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
-                if (username.isNotBlank()) {
-                    Text(
-                        "Friends will see “$username Session”",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
             }
             Icon(Icons.Default.Edit, contentDescription = "Edit device name", tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -149,9 +133,6 @@ private fun DeviceNameCard(username: String, onEdit: () -> Unit) {
 private fun ReadinessCard(network: LocalNetwork?) {
     val label = networkLabel(network)
     DayOwlCard(Modifier.fillMaxWidth()) {
-        // There is no enforced cap; this is the group size the stream is tuned for.
-        InfoRow(Icons.Default.Group, "Best with up to 5 listeners")
-        CardDivider()
         InfoRow(label.icon, label.title, subtitle = label.subtitle, trailing = { StatusDot(label.tone) })
     }
 }

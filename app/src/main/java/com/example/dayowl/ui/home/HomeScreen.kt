@@ -94,23 +94,14 @@ internal fun HomeContent(
         RobotWelcome(isBroadcasting)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             HostSessionCard(
-                subtitle = if (isBroadcasting) "You're hosting. Tap to manage." else "Share what's playing on your phone.",
+                subtitle = if (isBroadcasting) "Hosting now" else "Share audio",
                 onClick = onHost,
                 modifier = Modifier.weight(1f)
             )
             JoinSessionCard(
-                subtitle = activeSession?.let { "Listening to ${it.sessionName}" } ?: "Find someone sharing nearby.",
+                subtitle = activeSession?.let { "Listening to ${it.sessionName}" } ?: "Find nearby",
                 onClick = onJoin,
                 modifier = Modifier.weight(1f)
-            )
-        }
-        Spacer(Modifier.height(12.dp))
-        DayOwlCard(Modifier.fillMaxWidth()) {
-            InfoRow(
-                icon = Icons.Default.Wifi,
-                iconTint = MaterialTheme.colorScheme.primary,
-                title = "No internet needed",
-                subtitle = "Just connect to the same Wi-Fi or hotspot."
             )
         }
         Spacer(Modifier.height(Spacing.lg))
@@ -142,48 +133,16 @@ private fun HomeHeading(username: String) {
         color = MaterialTheme.colorScheme.onSurface,
         textAlign = TextAlign.Center
     )
-    Spacer(Modifier.height(Spacing.sm))
-    Text(
-        "Your sound, shared with your little circle.",
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        textAlign = TextAlign.Center
-    )
 }
 
 @Composable
 private fun RobotWelcome(isBroadcasting: Boolean) {
     val robot = rememberRobotController(RobotEvent.HOME)
-    var bubble by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        delay(1500) // once the robot has walked in and starts to wave
-        bubble = true
-    }
-    // Bubble above, robot in its own slot, chip below: none of them overlap.
     Column(Modifier.fillMaxWidth().padding(top = Spacing.sm), horizontalAlignment = Alignment.CenterHorizontally) {
-        AnimatedVisibility(
-            visible = bubble,
-            enter = fadeIn(tween(300)) + scaleIn(tween(300), initialScale = 0.8f),
-            modifier = Modifier.align(Alignment.End).height(52.dp)
-        ) {
-            val shape = RoundedCornerShape(16.dp, 16.dp, 16.dp, 4.dp)
-            Text(
-                "Tap Host to share\nyour sound.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier
-                    .widthIn(max = 140.dp)
-                    .clip(shape)
-                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
-                    .padding(horizontal = 12.dp, vertical = 8.dp)
-            )
-        }
-        if (!bubble) Spacer(Modifier.height(52.dp))
         RobotCompanion(robot, Modifier.fillMaxWidth().height(220.dp), size = 210.dp)
         // Green only while this phone really is broadcasting; otherwise a plain label.
         ConnectionStatusIndicator(
-            text = if (isBroadcasting) "You're hosting" else "Local audio sharing",
+            text = if (isBroadcasting) "You're hosting" else "Ready",
             tone = if (isBroadcasting) StatusTone.LIVE else StatusTone.IDLE,
             chip = true,
             modifier = Modifier.padding(vertical = Spacing.sm)

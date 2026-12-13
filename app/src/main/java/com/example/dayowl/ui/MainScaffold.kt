@@ -32,7 +32,6 @@ import com.example.dayowl.datastore.DataStoreManager
 import com.example.dayowl.repository.ConnectionState
 import com.example.dayowl.repository.SessionRepository
 import org.koin.compose.koinInject
-import com.example.dayowl.ui.robot.ProvideRobotRuntime
 
 val TabScreens = listOf(Screen.Home, Screen.Join, Screen.Settings)
 
@@ -63,7 +62,7 @@ private fun KeepScreenAwakeEffect() {
 }
 
 @Composable
-fun MainScaffold(navController: NavHostController) = ProvideRobotRuntime {
+fun MainScaffold(navController: NavHostController) {
     KeepScreenAwakeEffect()
     val colors = MaterialTheme.colorScheme
     // One soft blue glow at the top of every screen; screens draw on a transparent container.

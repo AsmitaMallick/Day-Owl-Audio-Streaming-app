@@ -97,13 +97,9 @@ internal fun SettingsContent(
             CardDivider()
             InfoRow(Icons.Default.Person, "Display Name", subtitle = username.ifBlank { "Not set" }, onClick = { editingName = true }, trailing = chevron)
             CardDivider()
-            // Not a choice: discovery always probes every local subnet. Shown so it is not a mystery.
-            InfoRow(Icons.Default.Wifi, "Discovery", subtitle = "Automatic · Wi-Fi & hotspot")
-            CardDivider()
             InfoRow(
                 Icons.Default.ScreenLockPortrait,
                 "Keep Screen Awake",
-                subtitle = "While hosting or listening",
                 onClick = { onKeepScreenAwake(!keepScreenAwake) },
                 trailing = {
                     Switch(
@@ -120,13 +116,6 @@ internal fun SettingsContent(
                 }
             )
         }
-        Spacer(Modifier.height(Spacing.sm))
-        Text(
-            "Your display name is what nearby phones see. Keeping the screen on gives the steadiest sound while hosting.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = Spacing.xs)
-        )
 
         Spacer(Modifier.height(Spacing.md))
         DayOwlCard(Modifier.fillMaxWidth()) {

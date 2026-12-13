@@ -22,7 +22,7 @@ import com.example.dayowl.ui.theme.Spacing
 @Composable
 fun EmptyStateView(
     title: String,
-    message: String,
+    message: String? = null,
     modifier: Modifier = Modifier,
     /** What the robot reacts to: puzzled for failures, waving goodbye for an ended session. */
     robotEvent: RobotEvent = RobotEvent.NOTHING_FOUND,
@@ -38,13 +38,15 @@ fun EmptyStateView(
         RobotCompanion(rememberRobotController(robotEvent), Modifier.fillMaxWidth().height(210.dp), size = 200.dp)
         Spacer(Modifier.height(Spacing.lg))
         Text(title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
-        Spacer(Modifier.height(Spacing.sm))
-        Text(
-            message,
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center
-        )
+        if (message != null) {
+            Spacer(Modifier.height(Spacing.sm))
+            Text(
+                message,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
+        }
         if (actionLabel != null && onAction != null) {
             Spacer(Modifier.height(Spacing.xl))
             PrimaryActionButton(actionLabel, onAction, Modifier.padding(horizontal = Spacing.lg))

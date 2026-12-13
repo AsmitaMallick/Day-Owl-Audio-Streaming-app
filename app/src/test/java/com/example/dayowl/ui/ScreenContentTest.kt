@@ -30,10 +30,7 @@ import com.example.dayowl.ui.host.HostError
 import com.example.dayowl.ui.host.HostSetupContent
 import com.example.dayowl.ui.join.DiscoverContent
 import com.example.dayowl.ui.join.DiscoverState
-import com.example.dayowl.ui.robot.LocalRobotRuntime
-import com.example.dayowl.ui.robot.ProvideRobotRuntime
 import com.example.dayowl.ui.robot.RobotEvent
-import com.example.dayowl.ui.robot.RobotRuntimeState
 import com.example.dayowl.ui.session.ListenerContent
 import com.example.dayowl.ui.session.ListenerState
 import com.example.dayowl.ui.settings.SettingsContent
@@ -76,7 +73,7 @@ class ScreenContentTest {
         assertEquals(1, join)
         // Settings button + the two cards. The robot, bubble and chip must add nothing tappable.
         assertEquals(3, rule.onAllNodes(hasClickAction()).fetchSemanticsNodes().size)
-        rule.onNodeWithText("Local audio sharing").assertExists()
+        rule.onNodeWithText("Ready").assertExists()
     }
 
     @Test
@@ -109,7 +106,7 @@ class ScreenContentTest {
     fun activeHosting_withNoListeners_saysSoInsteadOfInventingAny() {
         show { ActiveHostingContent("Asmita", LocalNetwork.WIFI, emptyMap(), "00:00:05", true, celebrate = false, {}, {}) }
         rule.onNodeWithText("Waiting for listeners").performScrollTo().assertIsDisplayed()
-        rule.onNodeWithText("Notifications are off", substring = true).assertExists()
+        rule.onNodeWithText("Notifications off", substring = true).assertExists()
         assertEquals(0, rule.onAllNodesWithText("Listener 1").fetchSemanticsNodes().size)
     }
 
@@ -147,7 +144,7 @@ class ScreenContentTest {
     fun discover_emptyAndNoNetwork_offerSearchAgain() {
         var searches = 0
         show { DiscoverContent(DiscoverState(emptyList(), emptyMap(), null, null, null, null, LocalNetwork.WIFI, true), {}, {}, {}, {}, {}, { searches++ }) }
-        rule.onNodeWithText("No sessions found yet.").assertExists()
+        rule.onNodeWithText("No sessions found").assertExists()
         rule.onNodeWithText("Search Again").performScrollTo().performClick()
         assertEquals(1, searches)
     }
@@ -168,7 +165,6 @@ class ScreenContentTest {
         rule.onNodeWithText("Asmita Session").assertExists()
         rule.onNodeWithText("2 listeners").assertExists()
         rule.onNodeWithText("Stable").assertExists()
-        rule.onNodeWithText("Audio is playing from the host device.").performScrollTo().assertIsDisplayed()
         rule.onNodeWithText("Leave Session").performScrollTo().performClick()
         assertEquals(1, left)
     }
@@ -178,7 +174,6 @@ class ScreenContentTest {
         show { ListenerContent(connected.copy(listeners = null, quality = null, audioArriving = false), {}, {}, {}) }
         assertEquals(0, rule.onAllNodesWithText("listeners", substring = true).fetchSemanticsNodes().size)
         assertEquals(0, rule.onAllNodesWithText("Stable").fetchSemanticsNodes().size)
-        rule.onNodeWithText("Waiting for audio from the host…").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -208,19 +203,6 @@ class ScreenContentTest {
         rule.onNodeWithText("Save").performClick()
         assertEquals("Asmita", saved)
     }
-
-    @Test
-    fun missingGlb_fallsBackWithoutCrashing() {
-        var seen: RobotRuntimeState? = null
-        show {
-            ProvideRobotRuntime {
-                seen = LocalRobotRuntime.current
-                RobotCompanion(rememberRobotController(RobotEvent.HOME))
-            }
-        }
-        rule.waitUntil(5_000) { seen != null && seen != RobotRuntimeState.Loading }
-        assertEquals(RobotRuntimeState.ModelMissing, seen)
-    }
 }
 
 /** The smallest common phone: everything must still be reachable by scrolling, nothing clipped. */
@@ -234,7 +216,6 @@ class SmallScreenTest {
     @Test
     fun home_everythingReachable() {
         rule.setContent { DayOwlTheme { HomeContent("A rather long display name", false, null, {}, {}, {}) } }
-        rule.onNodeWithText("No internet needed").performScrollTo().assertIsDisplayed()
         rule.onNodeWithText("Join a Session").performScrollTo().assertIsDisplayed()
     }
 

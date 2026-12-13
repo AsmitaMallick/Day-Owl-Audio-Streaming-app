@@ -36,7 +36,7 @@ android {
         release {
             if (keystore != null) signingConfig = signingConfigs.getByName("release")
             optimization {
-                enable = false
+                enable = true
             }
         }
     }
@@ -73,7 +73,6 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.concentus)
-    implementation(libs.sceneview)
 
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
