@@ -93,11 +93,7 @@ internal fun DiscoverContent(
         }
     ) { padding ->
         Column(Modifier.padding(padding)) {
-        ScreenTitle(
-            "Find your people",
-            Modifier.padding(horizontal = Spacing.md),
-            subtitle = "Looking for nearby listening sessions…"
-        )
+        ScreenTitle("Nearby sessions", Modifier.padding(horizontal = Spacing.md))
         AnimatedContent(
             targetState = mode,
             transitionSpec = { fadeIn() togetherWith fadeOut() },
@@ -112,7 +108,7 @@ internal fun DiscoverContent(
                         Spacer(Modifier.height(Spacing.xl))
                         EmptyStateView(
                             title = "Network unavailable",
-                            message = "Connect to Wi-Fi or your friend's hotspot, then search again.",
+                            message = "Connect to Wi-Fi or a hotspot.",
                             actionLabel = "Search Again",
                             onAction = onSearchAgain
                         )
@@ -120,8 +116,8 @@ internal fun DiscoverContent(
                     DiscoverMode.NothingFound -> {
                         Spacer(Modifier.height(Spacing.xl))
                         EmptyStateView(
-                            title = "No sessions found yet.",
-                            message = "Make sure you're on the same Wi-Fi or hotspot as your friend.",
+                            title = "No sessions found",
+                            message = "Use the same Wi-Fi as the host.",
                             actionLabel = "Search Again",
                             onAction = onSearchAgain
                         )
@@ -156,21 +152,12 @@ private fun SearchingBody(
                 icon = Icons.Default.ErrorOutline,
                 iconTint = MaterialTheme.colorScheme.onErrorContainer,
                 title = "Couldn't connect to $it",
-                subtitle = "Make sure you're both on the same network, then try again."
+                subtitle = null
             )
         }
     }
 
-    if (state.sessions.isEmpty()) {
-        Spacer(Modifier.height(Spacing.md))
-        Text(
-            "Both phones need to be on the same Wi-Fi network.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center
-        )
-        return
-    }
+    if (state.sessions.isEmpty()) return
 
     Spacer(Modifier.height(12.dp))
     state.sessions.forEach { session ->

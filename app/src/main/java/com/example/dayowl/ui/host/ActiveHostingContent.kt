@@ -94,7 +94,7 @@ internal fun ActiveHostingContent(
 
         if (notificationsOff) {
             Spacer(Modifier.height(12.dp))
-            FootNote(Icons.Default.NotificationsOff, "Notifications are off, so there's no hosting notification. Come back here to stop sharing.")
+            FootNote(Icons.Default.NotificationsOff, "Notifications off. Return here to stop.")
         }
         Spacer(Modifier.height(Spacing.lg))
         PrimaryActionButton(
@@ -104,8 +104,6 @@ internal fun ActiveHostingContent(
             containerColor = MaterialTheme.colorScheme.error,
             contentColor = MaterialTheme.colorScheme.onError
         )
-        Spacer(Modifier.height(12.dp))
-        FootNote(Icons.Default.Shield, "Your audio stays on your local network.")
         Spacer(Modifier.height(Spacing.lg))
     }
 }
@@ -127,7 +125,7 @@ private fun ListenerList(listeners: Map<String, Long>) {
                 icon = Icons.Default.HourglassEmpty,
                 iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
                 title = "Waiting for listeners",
-                subtitle = "Friends open Day Owl, tap Join a Session and pick this phone."
+                subtitle = null
             )
             return@DayOwlCard
         }

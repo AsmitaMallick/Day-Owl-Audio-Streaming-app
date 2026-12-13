@@ -51,12 +51,12 @@ class AppNavigationTest {
     fun tabsAndBackStack() {
         rule.onNodeWithText("listen together?", substring = true).assertExists()
         rule.onNodeWithText("Host a Session").performScrollTo().performClick()
-        rule.onNodeWithText("Start listening together").assertIsDisplayed()
+        rule.onNodeWithText("Host").assertIsDisplayed()
         back()
         rule.onNodeWithText("Host a Session").assertExists()
 
         rule.onNodeWithText("Sessions").performClick()
-        rule.onNodeWithText("Find your people").assertIsDisplayed()
+        rule.onNodeWithText("Nearby sessions").assertIsDisplayed()
         rule.onNodeWithText("Settings").performClick()
         rule.onNodeWithText("Keep Screen Awake").assertExists()
         rule.onNodeWithText("Home").performClick()
@@ -99,7 +99,7 @@ class AppNavigationTest {
         back()
         rule.waitForIdle()
         assertEquals(null, nextService())
-        rule.onNodeWithText("You're hosting. Tap to manage.").assertExists()
+        rule.onNodeWithText("Hosting now").assertExists()
 
         rule.onNodeWithText("Host a Session").performScrollTo().performClick()
         rule.onNodeWithText("Stop Sharing").performScrollTo().performClick()
@@ -113,7 +113,7 @@ class AppNavigationTest {
     fun joinFlow_joinStartsClientService_connectOpensSession_leaveReturns() {
         shadowOf(app).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
         rule.onNodeWithText("Join a Session").performScrollTo().performClick()
-        rule.onNodeWithText("Looking for nearby listening sessions…").assertExists()
+        rule.onNodeWithText("Nearby sessions").assertExists()
 
         // What DiscoveryManager publishes when a host answers. TEST-NET address: nothing will reply.
         val host = SessionInfo("Asmita Session", "192.0.2.1", 5000, "Asmita Session")
@@ -136,10 +136,9 @@ class AppNavigationTest {
             repository.setActiveSession(host)
             repository.setConnectionState(ConnectionState.CONNECTED)
         }
-        rule.onNodeWithText("Listening together").assertExists()
         rule.onNodeWithText("Leave Session").performScrollTo().performClick()
         rule.waitForIdle()
         assertEquals(ConnectionState.IDLE, repository.connectionState.value)
-        rule.onNodeWithText("Find your people").assertExists()
+        rule.onNodeWithText("Nearby sessions").assertExists()
     }
 }

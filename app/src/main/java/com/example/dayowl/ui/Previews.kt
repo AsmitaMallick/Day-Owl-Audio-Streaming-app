@@ -134,7 +134,7 @@ private fun ComponentSheet() {
     Column(Modifier.padding(Spacing.md), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
         ConnectionStatusIndicator("You're hosting", StatusTone.LIVE)
         ConnectionStatusIndicator("Reconnecting…", StatusTone.WARNING)
-        ConnectionStatusIndicator("Local audio sharing", StatusTone.IDLE, chip = true)
+        ConnectionStatusIndicator("Ready", StatusTone.IDLE, chip = true)
         DayOwlCard(Modifier.fillMaxWidth()) {
             InfoRow(Icons.Default.Wifi, "No internet needed", subtitle = "Just connect to the same Wi-Fi or hotspot.")
             ConnectedDeviceItem("Listener 1", "192.168.43.12", StatusTone.LIVE, "Connected")
